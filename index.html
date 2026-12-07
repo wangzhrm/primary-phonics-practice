@@ -23,7 +23,7 @@
   --success: #2e9d5b;
   --success-soft: #e6f4ea;
   --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  --mono: Arial, Helvetica, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -201,7 +201,8 @@ body {
 }
 .word-chip:hover { border-color: var(--teal); }
 .word-chip .label { font-family: var(--sans); font-size: .78rem; color: var(--muted); }
-.word-chip u { text-decoration: none; border-bottom: 2px solid var(--mustard); padding-bottom: 1px; }
+.word-chip .word-text { white-space: nowrap; line-height: 1.4; }
+.word-chip u { text-decoration: none; border-bottom: 2px solid var(--mustard); padding-bottom: 0; }
 .word-chip .ipa { font-family: var(--mono); font-size: .8rem; color: var(--teal); opacity: 0; transition: opacity .2s; }
 .question.is-checked .word-chip .ipa { opacity: 1; }
 .word-chip.is-picked { border-color: var(--teal); background: var(--teal-soft); }
@@ -884,11 +885,14 @@ function wordChip(w, label, state) {
     l.textContent = label;
     chip.appendChild(l);
   }
-  chip.appendChild(document.createTextNode(w.word.slice(0, w.start_pos)));
+  const wordText = document.createElement('span');
+  wordText.className = 'word-text';
+  wordText.appendChild(document.createTextNode(w.word.slice(0, w.start_pos)));
   const u = document.createElement('u');
   u.textContent = w.word.slice(w.start_pos, w.end_pos);
-  chip.appendChild(u);
-  chip.appendChild(document.createTextNode(w.word.slice(w.end_pos)));
+  wordText.appendChild(u);
+  wordText.appendChild(document.createTextNode(w.word.slice(w.end_pos)));
+  chip.appendChild(wordText);
   const ipa = document.createElement('span');
   ipa.className = 'ipa';
   ipa.textContent = '/' + w.phoneme + '/';
