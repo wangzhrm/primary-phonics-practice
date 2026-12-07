@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音标小课堂 · 小学英语发音练习</title>
+  <meta name="description" content="按音标分类的小学英语发音练习：找不同、找相同、即时检查、发音统计与专项训练。">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+:root {
+  --paper: #f7f2e8;
+  --paper-deep: #eee5d5;
+  --ink: #243a34;
+  --ink-soft: #5b6d66;
+  --teal: #1e7a6b;
+  --teal-dark: #15594e;
+  --coral: #c6523b;
+  --coral-soft: #f6ded8;
+  --mustard: #e2a93b;
+  --success: #2f8f5b;
+  --line: #d8cdb8;
+  --white: #fffdf8;
+  --shadow: 0 18px 44px rgba(36, 58, 52, 0.10);
+  --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', 'Courier New', monospace;
+  --sans: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(226, 169, 59, 0.10), transparent 26%),
+    radial-gradient(circle at 88% 22%, rgba(30, 122, 107, 0.08), transparent 30%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(36, 58, 52, 0.035) 31px 32px);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 242, 232, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.brand-mark {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  color: var(--teal);
+  font-size: 19px;
+  background: var(--white);
+}
+
+.brand-eyebrow, .kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.brand h1 { margin: 2px 0 0; font-size: 25px; letter-spacing: 0.06em; }
+
+.header-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.status-badge.is-ok { border-color: rgba(47, 143, 91, 0.4); color: var(--success); }
+.status-badge.is-warn { border-color: rgba(198, 82, 59, 0.4); color: var(--coral); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); }
+
+.tab {
+  appearance: none; border: 0; background: transparent;
+  padding: 8px 14px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+.tab:hover { color: var(--teal); }
+.tab.is-active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 700; }
+
+.container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+.view { display: none; }
+.view.is-active { display: block; animation: rise 0.35s ease both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.section-heading {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.section-heading h2 { margin: 4px 0 6px; font-size: 30px; letter-spacing: 0.03em; }
+.lede { margin: 0; color: var(--ink-soft); max-width: 64ch; }
+
+.stamp {
+  flex: 0 0 auto;
+  width: 62px; height: 62px;
+  border: 2px solid var(--coral);
+  color: var(--coral);
+  border-radius: 50%;
+  display: grid; place-content: center;
+  font-family: var(--mono);
+  font-size: 11px; line-height: 1.1;
+  text-align: center;
+  transform: rotate(-10deg);
+  opacity: 0.75;
+}
+
+.notice {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--coral);
+  background: var(--coral-soft);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.notice.is-ok { border-color: var(--success); background: #e5f2e9; }
+
+.control-bar {
+  display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+.control-group { display: flex; flex-direction: column; gap: 8px; }
+.control-group.grow { flex: 1 1 280px; }
+.control-label { font-family: var(--sans); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.06em; }
+
+.segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  appearance: none; border: 0; background: var(--paper);
+  padding: 9px 18px; cursor: pointer;
+  font-family: var(--sans); font-size: 14px; color: var(--ink-soft);
+}
+.seg-btn + .seg-btn { border-left: 1px solid var(--line); }
+.seg-btn.is-active { background: var(--teal); color: #fff; }
+
+.select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 10px 18px;
+  font-family: var(--sans);
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--teal); color: var(--teal); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--teal-dark); color: #fff; }
+.btn-small { padding: 6px 11px; font-size: 12px; }
+.btn-ai { border-color: var(--mustard); color: #8a5d0d; }
+
+.practice-meta {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  margin: 16px 2px 20px;
+  font-family: var(--sans); font-size: 12px; color: var(--ink-soft);
+}
+.practice-meta code { font-family: var(--mono); font-size: 11px; }
+
+.questions { display: grid; gap: 16px; }
+
+.question {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 24px rgba(36, 58, 52, 0.05);
+}
+.question-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+.q-index { font-family: var(--mono); font-size: 12px; color: var(--coral); letter-spacing: 0.1em; }
+.q-type { font-family: var(--sans); font-size: 12px; color: var(--ink-soft); }
+.q-prompt { margin: 0 0 16px; font-size: 18px; }
+
+.word-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.word-chip {
+  display: inline-flex; align-items: baseline; gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+.word-chip .label { font-family: var(--sans); font-size: 12px; color: var(--ink-soft); }
+.word-chip u { text-decoration: none; border-bottom: 2px solid var(--mustard); padding-bottom: 2px; }
+.word-chip .ipa { font-family: var(--mono); font-size: 13px; color: var(--teal); opacity: 0; transition: opacity 0.2s ease; }
+.question.is-checked .word-chip .ipa { opacity: 1; }
+.word-chip.is-picked { border-color: var(--mustard); background: #fbf1d9; }
+.word-chip.is-wrong u { border-bottom-color: var(--coral); }
+.word-chip.is-right u { border-bottom-color: var(--success); }
+
+.options { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.opt {
+  min-width: 92px;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+  font-family: var(--mono);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.opt:hover:not(:disabled) { border-color: var(--teal); background: #f1f7f4; }
+.opt.is-selected { border-color: var(--mustard); background: #fbf1d9; }
+.opt.is-correct { border-color: var(--success); background: #e6f3ea; color: var(--success); }
+.opt.is-incorrect { border-color: var(--coral); background: var(--coral-soft); color: var(--coral); }
+.opt:disabled { cursor: default; }
+
+.result-line { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-family: var(--sans); font-size: 13px; }
+.question.is-checked .result-line { display: block; }
+.result-line.good { color: var(--success); }
+.result-line.bad { color: var(--coral); }
+
+.summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.summary-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 6px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 2px;
+}
+.summary-label { font-family: var(--sans); font-size: 12px; color: var(--ink-soft); }
+.summary-card strong { font-family: var(--mono); font-size: 28px; color: var(--teal); }
+.summary-foot { font-family: var(--sans); font-size: 11px; color: var(--ink-soft); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+.stats-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+.stats-table th, .stats-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.stats-table th { background: var(--paper-deep); font-family: var(--sans); font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+.stats-table tr:last-child td { border-bottom: 0; }
+.phoneme-cell { font-family: var(--mono); font-size: 16px; color: var(--teal); }
+.phoneme-cell small { display: block; font-family: var(--sans); font-size: 11px; color: var(--ink-soft); }
+.rate { font-family: var(--mono); font-size: 14px; }
+.rate.zero { color: var(--ink-soft); }
+.bar { height: 5px; background: var(--paper-deep); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--teal); }
+.bar.recent > i { background: var(--mustard); }
+.err-count { font-family: var(--mono); color: var(--coral); }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.wordbank-panel { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 24px; }
+.wordbank-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.wordbank-head h3 { margin: 4px 0 0; font-size: 21px; }
+.pill { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+.wordbank-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.wb-group { background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 4px; padding: 14px 16px; }
+.wb-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.wb-title b { font-family: var(--mono); color: var(--teal); font-size: 16px; }
+.wb-title span { font-family: var(--sans); font-size: 12px; color: var(--ink-soft); }
+.wb-words { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); word-break: break-word; }
+.wb-words em { font-style: normal; color: var(--ink); }
+
+.site-footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--line);
+  padding: 20px 24px;
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  font-family: var(--sans); font-size: 12px; color: var(--ink-soft);
+}
+
+.toast {
+  position: fixed; right: 24px; bottom: 24px; z-index: 10;
+  max-width: 420px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  background: var(--ink); color: #fff;
+  box-shadow: var(--shadow);
+  font-family: var(--sans); font-size: 13px;
+}
+.toast.is-error { background: var(--coral); }
+
+::selection { background: #f3dca9; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .header-right { justify-content: flex-start; }
+  .summary-row { grid-template-columns: 1fr 1fr; }
+  .wordbank-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 28px 16px 56px; }
+  .header-inner { padding: 16px; }
+  .section-heading h2 { font-size: 24px; }
+  .stamp { display: none; }
+  .control-bar { padding: 16px; }
+  .control-group.grow { flex-basis: 100%; }
+  .summary-row { grid-template-columns: 1fr; }
+  .question { padding: 18px 16px; }
+  .word-chip { font-size: 18px; }
+  .opt { flex: 1 1 40%; }
+}
+
+</style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-volume-low"></i></span>
+        <div>
+          <p class="brand-eyebrow">PRIMARY PHONICS LAB</p>
+          <h1>音标小课堂</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="cloud-status" class="status-badge status-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> 正在连接学习记录…</span>
+        <nav class="tabs" aria-label="主导航">
+          <button class="tab is-active" data-view="practice" type="button"><i class="fa-solid fa-pen-ruler"></i> 综合练习</button>
+          <button class="tab" data-view="stats" type="button"><i class="fa-solid fa-chart-simple"></i> 发音统计</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-notice" class="notice" hidden></div>
+
+    <section id="view-practice" class="view is-active" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">01 / PRACTICE</p>
+          <h2 id="practice-title">今天练哪一题？</h2>
+          <p class="lede">先判断划线部分的读音，再点「检查答案」。检查后会显示每个划线片段的音标。</p>
+        </div>
+        <div class="stamp" aria-hidden="true">A<br>B<br>C</div>
+      </div>
+
+      <div class="control-bar">
+        <div class="control-group">
+          <span class="control-label">题型</span>
+          <div class="segmented" id="mode-switch" role="group" aria-label="题型选择">
+            <button type="button" class="seg-btn is-active" data-mode="odd">找不同</button>
+            <button type="button" class="seg-btn" data-mode="match">找相同</button>
+          </div>
+        </div>
+        <div class="control-group grow">
+          <label class="control-label" for="phoneme-select">发音范围</label>
+          <select id="phoneme-select" class="select"></select>
+        </div>
+        <button id="start-btn" class="btn btn-primary" type="button"><i class="fa-solid fa-play"></i> 生成 10 题</button>
+      </div>
+
+      <div class="practice-meta">
+        <span><i class="fa-regular fa-circle-check"></i> 本轮：<b id="round-progress">0 / 10</b> 已检查</span>
+        <span><i class="fa-regular fa-clock"></i> 本轮编号：<code id="session-id">—</code></span>
+      </div>
+
+      <div id="questions" class="questions" aria-live="polite"></div>
+    </section>
+
+    <section id="view-stats" class="view" aria-labelledby="stats-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="kicker">02 / MASTERY MAP</p>
+          <h2 id="stats-title">你的发音掌握地图</h2>
+          <p class="lede">累计正确率是从第一次练习到现在的成绩；最近一次正确率是你最近一轮专项练习的成绩。</p>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <article class="summary-card">
+          <span class="summary-label">累计作答</span>
+          <strong id="sum-total">0</strong>
+          <span class="summary-foot">题</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">累计正确率</span>
+          <strong id="sum-all">—</strong>
+          <span class="summary-foot">全部练习</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">最需要加强</span>
+          <strong id="sum-weak">—</strong>
+          <span class="summary-foot">按累计错误数</span>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>发音</th>
+              <th>累计正确率</th>
+              <th>最近一次</th>
+              <th>易错</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="stats-body"></tbody>
+        </table>
+      </div>
+
+      <div class="wordbank-panel">
+        <div class="wordbank-head">
+          <div>
+            <p class="kicker">WORD BANK</p>
+            <h3>按发音分类的词库</h3>
+          </div>
+          <span id="word-count" class="pill">0 词</span>
+        </div>
+        <div id="wordbank-list" class="wordbank-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>音标小课堂 · 划线部分即考查读音</span>
+    <span>数据保存在 CloudBase，专项练习与 AI 练习成绩均计入统计</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.2/cloudbase.full.js"></script>
+  <script>
+/* 小学英语发音题库：word, 划线片段, 音标(不带斜杠), 拼写模式, 中文释义 */
+const PHONEMES = [
+  { id: 'eɪ', label: '/eɪ/', name: 'A 长音', patterns: ['a-e', 'ai', 'ay'] },
+  { id: 'iː', label: '/iː/', name: 'E 长音', patterns: ['e', 'ee', 'ea'] },
+  { id: 'aɪ', label: '/aɪ/', name: 'I 长音', patterns: ['i-e', 'ie', 'igh'] },
+  { id: 'əʊ', label: '/əʊ/', name: 'O 长音', patterns: ['o-e', 'oa', 'ow'] },
+  { id: 'ɜː', label: '/ɜː/', name: 'R 色彩长音', patterns: ['ir', 'ur', 'or(w后)', 'ear'] },
+  { id: 'ɔː', label: '/ɔː/', name: 'OR 长音', patterns: ['or', 'al', 'au', 'aw'] },
+  { id: 'uː', label: '/uː/', name: 'U 长音', patterns: ['u-e', 'oo', 'ue'] },
+  { id: 'f', label: '/f/', name: 'F 清辅音', patterns: ['f', 'ph'] },
+  { id: 'k', label: '/k/', name: 'K 清辅音', patterns: ['c', 'k', 'ck'] },
+  { id: 'æ', label: '/æ/', name: 'A 短音', patterns: ['a'] },
+  { id: 'ɪ', label: '/ɪ/', name: 'I 短音', patterns: ['i'] },
+  { id: 'ɒ', label: '/ɒ/', name: 'O 短音', patterns: ['o'] },
+  { id: 'ʌ', label: '/ʌ/', name: 'U 短音', patterns: ['u'] },
+  { id: 'ɪə', label: '/ɪə/', name: 'EAR 双元音', patterns: ['ear', 'eer', 'ere'] },
+  { id: 'eə', label: '/eə/', name: 'AIR 双元音', patterns: ['ear', 'ere', 'air'] },
+  { id: 'ʊ', label: '/ʊ/', name: 'OO 短音', patterns: ['oo'] },
+  { id: 'θ', label: '/θ/', name: 'TH 清辅音', patterns: ['th'] },
+  { id: 'ð', label: '/ð/', name: 'TH 浊辅音', patterns: ['th'] },
+  { id: 'w', label: '/w/', name: 'W / WH 半元音', patterns: ['w', 'wh'] },
+  { id: 'h', label: '/h/', name: 'H 清辅音', patterns: ['h', 'wh(o)'] },
+  { id: 'aʊ', label: '/aʊ/', name: 'OW 双元音', patterns: ['ow', 'ou', 'ouse'] },
+  { id: 'v', label: '/v/', name: 'V 浊辅音', patterns: ['v'] },
+  { id: 's', label: '/s/', name: 'S 清辅音', patterns: ['s'] },
+  { id: 't', label: '/t/', name: 'T 清辅音', patterns: ['t'] },
+  { id: 'd', label: '/d/', name: 'D 浊辅音', patterns: ['d'] }
+];
+
+/* 易混淆音：出题时优先用这些音做干扰项 */
+const CONFUSABLE = {
+  'eɪ': ['æ', 'eə'], 'iː': ['ɪ', 'eɪ'], 'aɪ': ['ɪ', 'eɪ'],
+  'əʊ': ['aʊ', 'ʌ'], 'ɜː': ['ɔː', 'ɜː'], 'ɔː': ['ɜː', 'ɒ'],
+  'uː': ['ʊ', 'ʌ'], 'f': ['v', 's'], 'k': ['t', 'd'],
+  'æ': ['eɪ', 'ʌ'], 'ɪ': ['iː', 'aɪ'], 'ɒ': ['ɔː', 'ʌ'],
+  'ʌ': ['ɑː', 'ɒ', 'uː'], 'ɪə': ['eə', 'ɪ'], 'eə': ['ɪə', 'æ'],
+  'ʊ': ['uː', 'ɒ'], 'θ': ['ð', 's'], 'ð': ['θ', 'd'],
+  'w': ['v', 'h'], 'h': ['w', 'f'], 'aʊ': ['əʊ', 'ɒ'],
+  'v': ['f', 'w'], 's': ['θ', 'z', 'ʃ'], 't': ['d', 'k'], 'd': ['t', 'ð']
+};
+
+const WORD_BANK = [
+  // /eɪ/
+  ['cake','a','eɪ','a-e','蛋糕'], ['name','a','eɪ','a-e','名字'], ['make','a','eɪ','a-e','制作'],
+  ['Dave','a','eɪ','a-e','戴夫'], ['game','a','eɪ','a-e','游戏'], ['face','a','eɪ','a-e','脸'],
+  ['late','a','eɪ','a-e','迟的'], ['grade','a','eɪ','a-e','年级'], ['rain','ai','eɪ','ai','雨'],
+  ['wait','ai','eɪ','ai','等待'], ['tail','ai','eɪ','ai','尾巴'], ['train','ai','eɪ','ai','火车'],
+  ['paint','ai','eɪ','ai','绘画'], ['main','ai','eɪ','ai','主要的'], ['snail','ai','eɪ','ai','蜗牛'],
+  ['play','ay','eɪ','ay','玩'], ['day','ay','eɪ','ay','白天'], ['say','ay','eɪ','ay','说'],
+  ['way','ay','eɪ','ay','路'], ['stay','ay','eɪ','ay','停留'], ['may','ay','eɪ','ay','可以'],
+  // /iː/
+  ['he','e','iː','e','他'], ['she','e','iː','e','她'], ['we','e','iː','e','我们'],
+  ['me','e','iː','e','我'], ['be','e','iː','e','是'], ['sheep','ee','iː','ee','绵羊'],
+  ['bee','ee','iː','ee','蜜蜂'], ['see','ee','iː','ee','看见'], ['free','ee','iː','ee','自由的'],
+  ['tree','ee','iː','ee','树'], ['three','ee','iː','ee','三'], ['speak','ea','iː','ea','说'],
+  ['tea','ea','iː','ea','茶'], ['eat','ea','iː','ea','吃'], ['team','ea','iː','ea','团队'],
+  ['clean','ea','iː','ea','干净的'], ['please','ea','iː','ea','请'], ['meat','ea','iː','ea','肉'],
+  ['sea','ea','iː','ea','海'],
+  // /aɪ/
+  ['kite','i','aɪ','i-e','风筝'], ['nine','i','aɪ','i-e','九'], ['five','i','aɪ','i-e','五'],
+  ['write','i','aɪ','i-e','写'], ['nice','i','aɪ','i-e','好的'], ['size','i','aɪ','i-e','尺寸'],
+  ['like','i','aɪ','i-e','喜欢'], ['time','i','aɪ','i-e','时间'], ['ride','i','aɪ','i-e','骑'],
+  ['find','i','aɪ','i-e','找到'], ['kind','i','aɪ','i-e','友善的'], ['mind','i','aɪ','i-e','介意'],
+  ['pie','ie','aɪ','ie','馅饼'], ['lie','ie','aɪ','ie','躺'], ['tie','ie','aɪ','ie','领带'],
+  ['night','igh','aɪ','igh','夜晚'], ['light','igh','aɪ','igh','灯'], ['tight','igh','aɪ','igh','紧的'],
+  ['right','igh','aɪ','igh','正确的'], ['high','igh','aɪ','igh','高的'],
+  // /əʊ/
+  ['home','o','əʊ','o-e','家'], ['cone','o','əʊ','o-e','圆锥'], ['joke','o','əʊ','o-e','笑话'],
+  ['hope','o','əʊ','o-e','希望'], ['bone','o','əʊ','o-e','骨头'], ['nose','o','əʊ','o-e','鼻子'],
+  ['note','o','əʊ','o-e','笔记'], ['rose','o','əʊ','o-e','玫瑰'], ['coat','oa','əʊ','oa','外套'],
+  ['goat','oa','əʊ','oa','山羊'], ['soap','oa','əʊ','oa','肥皂'], ['goal','oa','əʊ','oa','目标'],
+  ['road','oa','əʊ','oa','路'], ['boat','oa','əʊ','oa','船'], ['snow','ow','əʊ','ow','雪'],
+  ['slowly','ow','əʊ','ow','慢慢地'], ['low','ow','əʊ','ow','低的'], ['slow','ow','əʊ','ow','慢的'],
+  ['grow','ow','əʊ','ow','生长'], ['show','ow','əʊ','ow','展示'], ['know','ow','əʊ','ow','知道'],
+  ['window','ow','əʊ','ow','窗户'],
+  // /ɜː/
+  ['girl','ir','ɜː','ir','女孩'], ['bird','ir','ɜː','ir','鸟'], ['shirt','ir','ɜː','ir','衬衫'],
+  ['skirt','ir','ɜː','ir','裙子'], ['dirty','ir','ɜː','ir','脏的'], ['thirty','ir','ɜː','ir','三十'],
+  ['hurt','ur','ɜː','ur','受伤'], ['nurse','ur','ɜː','ur','护士'], ['fur','ur','ɜː','ur','毛皮'],
+  ['turn','ur','ɜː','ur','转动'], ['Thursday','ur','ɜː','ur','星期四'], ['work','or','ɜː','or(w后)','工作'],
+  ['word','or','ɜː','or(w后)','单词'], ['world','or','ɜː','or(w后)','世界'], ['worth','or','ɜː','or(w后)','值得'],
+  ['worm','or','ɜː','or(w后)','虫子'], ['learn','ear','ɜː','ear','学习'], ['early','ear','ɜː','ear','早的'],
+  ['earth','ear','ɜː','ear','地球'],
+  // /ɔː/
+  ['fork','or','ɔː','or','叉子'], ['horse','or','ɔː','or','马'], ['morning','or','ɔː','or','早晨'],
+  ['sport','or','ɔː','or','运动'], ['short','or','ɔː','or','短的'], ['corn','or','ɔː','or','玉米'],
+  ['born','or','ɔː','or','出生'], ['walk','al','ɔː','al','走'], ['talk','al','ɔː','al','说话'],
+  ['tall','al','ɔː','al','高的'], ['all','al','ɔː','al','全部'], ['small','al','ɔː','al','小的'],
+  ['ball','al','ɔː','al','球'], ['author','au','ɔː','au','作者'], ['autumn','au','ɔː','au','秋天'],
+  ['August','au','ɔː','au','八月'], ['draw','aw','ɔː','aw','画'], ['saw','aw','ɔː','aw','看见(过去式)'],
+  ['law','aw','ɔː','aw','法律'], ['straw','aw','ɔː','aw','吸管'], ['more','ore','ɔː','ore','更多'],
+  ['door','oor','ɔː','oor','门'], ['floor','oor','ɔː','oor','地板'],
+  // /uː/
+  ['cute','u','uː','u-e','可爱的'], ['use','u','uː','u-e','使用'], ['tube','u','uː','u-e','管子'],
+  ['excuse','u','uː','u-e','原谅'], ['huge','u','uː','u-e','巨大的'], ['cool','oo','uː','oo','凉爽的'],
+  ['food','oo','uː','oo','食物'], ['tool','oo','uː','oo','工具'], ['zoo','oo','uː','oo','动物园'],
+  ['too','oo','uː','oo','也'], ['moon','oo','uː','oo','月亮'], ['spoon','oo','uː','oo','勺子'],
+  ['school','oo','uː','oo','学校'], ['soon','oo','uː','oo','不久'], ['blue','ue','uː','ue','蓝色'],
+  ['true','ue','uː','ue','真的'], ['glue','ue','uː','ue','胶水'],
+  // /f/
+  ['fan','f','f','f','扇子'], ['fish','f','f','f','鱼'], ['beef','f','f','f','牛肉'],
+  ['five','f','f','f','五'], ['left','f','f','f','左边'], ['half','f','f','f','一半'],
+  ['phone','ph','f','ph','电话'], ['photo','ph','f','ph','照片'], ['elephant','ph','f','ph','大象'],
+  ['Philip','ph','f','ph','菲利普'], ['graph','ph','f','ph','图表'], ['dolphin','ph','f','ph','海豚'],
+  // /k/
+  ['cat','c','k','c','猫'], ['can','c','k','c','能'], ['cap','c','k','c','帽子'],
+  ['car','c','k','c','汽车'], ['cup','c','k','c','杯子'], ['kite','k','k','k','风筝'],
+  ['Kim','k','k','k','金'], ['king','k','k','k','国王'], ['key','k','k','k','钥匙'],
+  ['duck','ck','k','ck','鸭子'], ['back','ck','k','ck','背部'], ['black','ck','k','ck','黑色'],
+  ['sock','ck','k','ck','袜子'], ['tick','ck','k','ck','打勾'], ['clock','ck','k','ck','钟'],
+  ['pocket','ck','k','ck','口袋'],
+  // /æ/
+  ['bag','a','æ','a','书包'], ['dad','a','æ','a','爸爸'], ['hat','a','æ','a','帽子'],
+  ['map','a','æ','a','地图'], ['sad','a','æ','a','伤心的'], ['hand','a','æ','a','手'],
+  ['apple','a','æ','a','苹果'], ['ant','a','æ','a','蚂蚁'], ['man','a','æ','a','男人'],
+  ['rabbit','a','æ','a','兔子'], ['jam','a','æ','a','果酱'], ['happy','a','æ','a','快乐的'],
+  // /ɪ/
+  ['big','i','ɪ','i','大的'], ['sit','i','ɪ','i','坐'], ['lip','i','ɪ','i','嘴唇'],
+  ['fin','i','ɪ','i','鱼鳍'], ['pig','i','ɪ','i','猪'], ['win','i','ɪ','i','赢'],
+  ['milk','i','ɪ','i','牛奶'], ['fish','i','ɪ','i','鱼'], ['chicken','i','ɪ','i','小鸡'],
+  ['dinner','i','ɪ','i','晚餐'], ['little','i','ɪ','i','小的'], ['sister','i','ɪ','i','姐妹'],
+  ['give','i','ɪ','i','给'], ['live','i','ɪ','i','居住'],
+  // /ɒ/
+  ['not','o','ɒ','o','不'], ['hot','o','ɒ','o','热的'], ['box','o','ɒ','o','盒子'],
+  ['dog','o','ɒ','o','狗'], ['fox','o','ɒ','o','狐狸'], ['clock','o','ɒ','o','钟'],
+  ['sock','o','ɒ','o','袜子'], ['top','o','ɒ','o','顶部'], ['stop','o','ɒ','o','停止'],
+  ['pot','o','ɒ','o','锅'], ['dot','o','ɒ','o','点'], ['hop','o','ɒ','o','单脚跳'],
+  ['lot','o','ɒ','o','许多'], ['sorry','o','ɒ','o','抱歉'],
+  // /ʌ/
+  ['cut','u','ʌ','u','切'], ['bus','u','ʌ','u','公交车'], ['mum','u','ʌ','u','妈妈'],
+  ['tub','u','ʌ','u','浴缸'], ['run','u','ʌ','u','跑'], ['cup','u','ʌ','u','杯子'],
+  ['sun','u','ʌ','u','太阳'], ['fun','u','ʌ','u','乐趣'], ['duck','u','ʌ','u','鸭子'],
+  ['under','u','ʌ','u','在下面'], ['uncle','u','ʌ','u','叔叔'], ['up','u','ʌ','u','向上'],
+  ['but','u','ʌ','u','但是'], ['must','u','ʌ','u','必须'],
+  // /ɪə/
+  ['dear','ear','ɪə','ear','亲爱的'], ['hear','ear','ɪə','ear','听见'], ['near','ear','ɪə','ear','近的'],
+  ['clear','ear','ɪə','ear','清楚的'], ['ear','ear','ɪə','ear','耳朵'], ['beer','eer','ɪə','eer','啤酒'],
+  ['deer','eer','ɪə','eer','鹿'], ['here','ere','ɪə','ere','这里'],
+  // /eə/
+  ['bear','ear','eə','ear','熊'], ['pear','ear','eə','ear','梨'], ['wear','ear','eə','ear','穿'],
+  ['there','ere','eə','ere','那里'], ['where','ere','eə','ere','哪里'], ['hair','air','eə','air','头发'],
+  ['chair','air','eə','air','椅子'], ['fair','air','eə','air','公平的'], ['pair','air','eə','air','一双'],
+  // /ʊ/
+  ['look','oo','ʊ','oo','看'], ['cook','oo','ʊ','oo','烹饪'], ['cookbook','oo','ʊ','oo','食谱'],
+  ['book','oo','ʊ','oo','书'], ['foot','oo','ʊ','oo','脚'], ['good','oo','ʊ','oo','好的'],
+  ['wood','oo','ʊ','oo','木头'], ['took','oo','ʊ','oo','拿(过去式)'], ['stood','oo','ʊ','oo','站立(过去式)'],
+  ['hook','oo','ʊ','oo','钩子'],
+  // /θ/
+  ['three','th','θ','th','三'], ['teeth','th','θ','th','牙齿'], ['thirsty','th','θ','th','渴的'],
+  ['thin','th','θ','th','瘦的'], ['thank','th','θ','th','感谢'], ['think','th','θ','th','认为'],
+  ['mouth','th','θ','th','嘴'], ['maths','th','θ','th','数学'], ['thing','th','θ','th','东西'],
+  ['Thursday','th','θ','th','星期四'],
+  // /ð/
+  ['mother','th','ð','th','妈妈'], ['these','th','ð','th','这些'], ['this','th','ð','th','这个'],
+  ['they','th','ð','th','他们'], ['there','th','ð','th','那里'], ['them','th','ð','th','他们(宾格)'],
+  ['father','th','ð','th','爸爸'], ['the','th','ð','th','这(定冠词)'], ['brother','th','ð','th','兄弟'],
+  ['with','th','ð','th','和'], ['that','th','ð','th','那个'],
+  // /w/
+  ['what','wh','w','wh','什么'], ['where','wh','w','wh','哪里'], ['why','wh','w','wh','为什么'],
+  ['white','wh','w','wh','白色'], ['which','wh','w','wh','哪一个'], ['when','wh','w','wh','什么时候'],
+  ['wheel','wh','w','wh','轮子'], ['window','w','w','w','窗户'], ['water','w','w','w','水'],
+  ['week','w','w','w','星期'], ['well','w','w','w','好'], ['we','w','w','w','我们'],
+  // /h/
+  ['who','wh','h','wh(o)','谁'], ['whose','wh','h','wh(o)','谁的'], ['whom','wh','h','wh(o)','谁(宾格)'],
+  ['hat','h','h','h','帽子'], ['he','h','h','h','他'], ['hello','h','h','h','你好'],
+  ['happy','h','h','h','快乐的'], ['hand','h','h','h','手'], ['head','h','h','h','头'],
+  ['house','h','h','h','房子'], ['horse','h','h','h','马'],
+  // /aʊ/
+  ['cow','ow','aʊ','ow','奶牛'], ['brown','ow','aʊ','ow','棕色'], ['flower','ow','aʊ','ow','花'],
+  ['down','ow','aʊ','ow','向下'], ['how','ow','aʊ','ow','怎样'], ['now','ow','aʊ','ow','现在'],
+  ['town','ow','aʊ','ow','城镇'], ['clown','ow','aʊ','ow','小丑'], ['mouse','ouse','aʊ','ouse','老鼠'],
+  ['house','ouse','aʊ','ouse','房子'], ['out','ou','aʊ','ou','出去'], ['about','ou','aʊ','ou','关于'],
+  ['mouth','ou','aʊ','ou','嘴'], ['cloud','ou','aʊ','ou','云'],
+  // 辅音干扰项
+  ['van','v','v','v','面包车'], ['very','v','v','v','非常'], ['vest','v','v','v','背心'],
+  ['love','v','v','v','爱'], ['have','v','v','v','有'], ['river','v','v','v','河'],
+  ['seven','v','v','v','七'], ['every','v','v','v','每个'],
+  ['see','s','s','s','看见'], ['sun','s','s','s','太阳'], ['bus','s','s','s','公交车'],
+  ['class','s','s','s','班级'], ['face','s','s','s','脸'], ['rice','s','s','s','米饭'],
+  ['city','s','s','s','城市'], ['six','s','s','s','六'], ['dress','s','s','s','裙子'],
+  ['ten','t','t','t','十'], ['two','t','t','t','二'], ['table','t','t','t','桌子'],
+  ['better','t','t','t','更好的'], ['water','t','t','t','水'], ['tiger','t','t','t','老虎'],
+  ['ticket','t','t','t','票'], ['dog','d','d','d','狗'], ['red','d','d','d','红色'],
+  ['bed','d','d','d','床'], ['cold','d','d','d','冷的'], ['bird','d','d','d','鸟'],
+  ['card','d','d','d','卡片']
+];
+
+const WORDS = WORD_BANK.map(function (row) {
+  const start = row[0].indexOf(row[1]);
+  return {
+    word: row[0],
+    segment: row[1],
+    start_pos: start < 0 ? 0 : start,
+    end_pos: start < 0 ? row[1].length : start + row[1].length,
+    phoneme: row[2],
+    pattern: row[3],
+    meaning: row[4]
+  };
+});
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { PHONEMES, CONFUSABLE, WORD_BANK, WORDS };
+}
+
+/* 音标小课堂 —— 前端逻辑
+   数据：CloudBase PostgreSQL (app.rdb)
+   AI 生成：CloudBase 云函数 phonicsAI（DeepSeek 密钥只存在云函数环境变量中） */
+
+const ENV_ID = 'civil-prawn-d0gflguvzee35fad8';
+const PHONEME_MAP = Object.fromEntries(PHONEMES.map(function (p) { return [p.id, p]; }));
+const VALID_PHONEMES = new Set(PHONEMES.map(function (p) { return p.id; }));
+
+let cloudApp = null;
+let auth = null;
+let db = null;
+let cloudReady = false;
+
+let words = WORDS.slice();
+let attempts = [];
+let localAttempts = [];
+let currentMode = 'odd';
+let questions = [];
+let sessionId = '';
+let checkedCount = 0;
+
+const el = function (id) { return document.getElementById(id); };
+
+function uid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function normWord(raw) {
+  const start = Number(raw.start_pos);
+  const end = Number(raw.end_pos);
+  return {
+    word: String(raw.word || ''),
+    segment: String(raw.segment || ''),
+    start_pos: Number.isFinite(start) ? start : 0,
+    end_pos: Number.isFinite(end) ? end : (String(raw.segment || '').length),
+    phoneme: String(raw.phoneme || ''),
+    pattern: String(raw.pattern || ''),
+    meaning: String(raw.meaning || ''),
+    source: String(raw.source || 'seed')
+  };
+}
+
+function wordKey(w) {
+  return (w.word || '').toLowerCase() + '|' + (w.segment || '') + '|' + (w.phoneme || '');
+}
+
+function showToast(msg, isError) {
+  const box = el('toast');
+  box.textContent = msg;
+  box.className = 'toast' + (isError ? ' is-error' : '');
+  box.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function () { box.hidden = true; }, 3600);
+}
+
+function setStatus(text, kind) {
+  const box = el('cloud-status');
+  box.className = 'status-badge' + (kind ? ' is-' + kind : '');
+  box.innerHTML = '';
+  const icon = document.createElement('i');
+  icon.className = kind === 'ok' ? 'fa-solid fa-cloud-check' : (kind === 'warn' ? 'fa-solid fa-cloud-slash' : 'fa-solid fa-circle-notch fa-spin');
+  box.appendChild(icon);
+  box.appendChild(document.createTextNode(' ' + text));
+}
+
+function showNotice(msg, ok) {
+  const box = el('global-notice');
+  box.textContent = msg;
+  box.className = 'notice' + (ok ? ' is-ok' : '');
+  box.hidden = false;
+}
+function hideNotice() { el('global-notice').hidden = true; }
+
+/* ---------- CloudBase ---------- */
+
+async function initCloud() {
+  if (!window.cloudbase) throw new Error('CloudBase SDK 未加载');
+  cloudApp = cloudbase.init({ env: ENV_ID, region: 'ap-shanghai' });
+  auth = cloudApp.auth;
+  db = cloudApp.rdb();
+  if (!db) throw new Error('当前 SDK 不支持 PostgreSQL 数据库');
+
+  const sessionInfo = await auth.getSession();
+  if (!sessionInfo || !sessionInfo.data || !sessionInfo.data.session) {
+    const login = await auth.signInAnonymously();
+    if (login && login.error) throw new Error('匿名登录失败：' + (login.error.message || '未知错误'));
+  }
+
+  const res = await db.from('phonics_words').select('*').limit(1000);
+  if (res.error) throw new Error('词库读取失败：' + (res.error.message || '未知错误'));
+  if (res.data && res.data.length) words = res.data.map(normWord);
+
+  cloudReady = true;
+  await loadAttempts();
+  setStatus('学习记录已连接', 'ok');
+  hideNotice();
+}
+
+async function loadAttempts() {
+  if (!cloudReady || !db) return;
+  const res = await db.from('phonics_attempts')
+    .select('phoneme,mode,is_correct,session_id,created_at')
+    .order('created_at', { ascending: false })
+    .limit(2000);
+  attempts = res.error ? [] : (res.data || []);
+}
+
+async function recordAttempt(q, isCorrect) {
+  const payload = {
+    session_id: sessionId,
+    phoneme: q.targetPhoneme,
+    mode: q.mode,
+    is_correct: !!isCorrect,
+    word_data: { words: q.options.map(function (w) { return w.word; }) }
+  };
+  if (!cloudReady || !db) {
+    localAttempts.unshift(Object.assign({ created_at: new Date().toISOString() }, payload));
+    return false;
+  }
+  const res = await db.from('phonics_attempts').insert(payload);
+  if (res.error) {
+    console.warn('记录答题失败', res.error);
+    return false;
+  }
+  attempts.unshift(Object.assign({ created_at: new Date().toISOString() }, payload));
+  return true;
+}
+
+/* ---------- 出题 ---------- */
+
+function confusablePhonemes(phoneme) {
+  const raw = (CONFUSABLE[phoneme] || []).filter(function (p) { return VALID_PHONEMES.has(p); });
+  const unique = raw.filter(function (p, i) { return raw.indexOf(p) === i && p !== phoneme; });
+  if (unique.length) return unique;
+  return Array.from(VALID_PHONEMES).filter(function (p) { return p !== phoneme; }).slice(0, 6);
+}
+
+function makeOddQuestion(pool, phoneme) {
+  const same = pool.filter(function (w) { return w.phoneme === phoneme; });
+  if (same.length < 2) return null;
+  const two = shuffle(same).slice(0, 2);
+  if (two[0].word === two[1].word && two[0].segment === two[1].segment) return null;
+
+  const conf = confusablePhonemes(phoneme);
+  let diffPool = pool.filter(function (w) { return conf.indexOf(w.phoneme) >= 0 && w.word !== two[0].word && w.word !== two[1].word; });
+  if (!diffPool.length) {
+    diffPool = pool.filter(function (w) { return w.phoneme !== phoneme && w.word !== two[0].word && w.word !== two[1].word; });
+  }
+  if (!diffPool.length) return null;
+
+  const patterns = two.map(function (w) { return w.pattern; });
+  let diff = diffPool.find(function (w) { return patterns.indexOf(w.pattern) >= 0; }) || pick(diffPool);
+  const options = shuffle([two[0], two[1], diff]);
+  return {
+    mode: 'odd',
+    targetPhoneme: phoneme,
+    majorityPhoneme: phoneme,
+    differentPhoneme: diff.phoneme,
+    options: options,
+    answerIndex: options.indexOf(diff),
+    promptWord: null
+  };
+}
+
+function makeMatchQuestion(pool, phoneme) {
+  const same = pool.filter(function (w) { return w.phoneme === phoneme; });
+  if (same.length < 2) return null;
+  const shuffled = shuffle(same);
+  const target = shuffled[0];
+  const mate = shuffled.find(function (w) { return w.word !== target.word || w.segment !== target.segment; });
+  if (!mate) return null;
+
+  const conf = confusablePhonemes(phoneme);
+  let diffPool = pool.filter(function (w) { return conf.indexOf(w.phoneme) >= 0 && w.word !== target.word && w.word !== mate.word; });
+  if (diffPool.length < 2) {
+    diffPool = pool.filter(function (w) { return w.phoneme !== phoneme && w.word !== target.word && w.word !== mate.word; });
+  }
+  if (diffPool.length < 2) return null;
+  const diffs = shuffle(diffPool).slice(0, 2);
+  const options = shuffle([mate, diffs[0], diffs[1]]);
+  return {
+    mode: 'match',
+    targetPhoneme: phoneme,
+    promptWord: target,
+    options: options,
+    answerIndex: options.indexOf(mate)
+  };
+}
+
+function generateQuestions(mode, phonemeFilter, forcedWords) {
+  const pool = (forcedWords && forcedWords.length ? forcedWords : words).filter(function (w) { return VALID_PHONEMES.has(w.phoneme); });
+  let phonemes = [];
+  if (phonemeFilter && phonemeFilter !== 'all') {
+    phonemes = [phonemeFilter];
+  } else {
+    phonemes = Array.from(VALID_PHONEMES).filter(function (p) {
+      return pool.filter(function (w) { return w.phoneme === p; }).length >= 2;
+    });
+  }
+  if (!phonemes.length) return [];
+
+  const result = [];
+  let guard = 0;
+  while (result.length < 10 && guard < 400) {
+    guard++;
+    const p = pick(phonemes);
+    const qMode = mode === 'mixed' ? (result.length % 2 === 0 ? 'odd' : 'match') : mode;
+    const q = qMode === 'odd' ? makeOddQuestion(pool, p) : makeMatchQuestion(pool, p);
+    if (!q) continue;
+    const sig = q.options.map(wordKey).join('~') + '|' + q.mode;
+    if (result.some(function (old) { return old.sig === sig; })) continue;
+    q.sig = sig;
+    result.push(q);
+  }
+  return result;
+}
+
+function startPractice(mode, phonemeFilter, forcedWords) {
+  sessionId = uid();
+  checkedCount = 0;
+  currentMode = mode;
+  questions = generateQuestions(mode, phonemeFilter || 'all', forcedWords);
+  el('session-id').textContent = sessionId.slice(0, 8);
+  el('round-progress').textContent = '0 / ' + questions.length;
+  renderQuestions();
+  switchView('practice');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- 渲染题目 ---------- */
+
+function wordChip(w, label, state) {
+  const chip = document.createElement('span');
+  chip.className = 'word-chip' + (state ? ' is-' + state : '');
+  if (label) {
+    const l = document.createElement('span');
+    l.className = 'label';
+    l.textContent = label;
+    chip.appendChild(l);
+  }
+  chip.appendChild(document.createTextNode(w.word.slice(0, w.start_pos)));
+  const u = document.createElement('u');
+  u.textContent = w.word.slice(w.start_pos, w.end_pos);
+  chip.appendChild(u);
+  chip.appendChild(document.createTextNode(w.word.slice(w.end_pos)));
+  const ipa = document.createElement('span');
+  ipa.className = 'ipa';
+  ipa.textContent = '/' + w.phoneme + '/';
+  chip.appendChild(ipa);
+  return chip;
+}
+
+function renderQuestions() {
+  const box = el('questions');
+  box.innerHTML = '';
+  if (!questions.length) {
+    box.textContent = '暂时没有足够的单词生成题目，请稍后再试。';
+    return;
+  }
+  questions.forEach(function (q, qi) {
+    const card = document.createElement('article');
+    card.className = 'question';
+    card.dataset.q = String(qi);
+
+    const head = document.createElement('div');
+    head.className = 'question-head';
+    const idx = document.createElement('span');
+    idx.className = 'q-index';
+    idx.textContent = 'Q' + String(qi + 1).padStart(2, '0');
+    const type = document.createElement('span');
+    type.className = 'q-type';
+    type.textContent = q.mode === 'odd' ? '题型一 · 找出发音不同的一个' : '题型二 · 找出发音相同的一个';
+    head.append(idx, type);
+    card.appendChild(head);
+
+    const prompt = document.createElement('p');
+    prompt.className = 'q-prompt';
+    if (q.mode === 'odd') {
+      prompt.textContent = '三个单词中，划线部分发音不同的是哪一个？';
+    } else {
+      prompt.textContent = '下面哪个单词的划线部分与所给单词发音相同？';
+    }
+    card.appendChild(prompt);
+
+    const row = document.createElement('div');
+    row.className = 'word-row';
+    if (q.mode === 'odd') {
+      q.options.forEach(function (w, oi) {
+        row.appendChild(wordChip(w, 'ABC'[oi] + '.'));
+      });
+    } else {
+      row.appendChild(wordChip(q.promptWord, '所给单词'));
+    }
+    card.appendChild(row);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    if (q.mode === 'match') {
+      q.options.forEach(function (w, oi) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt';
+        btn.dataset.q = String(qi);
+        btn.dataset.opt = String(oi);
+        const k = document.createElement('span');
+        k.textContent = 'ABC'[oi] + '. ';
+        btn.appendChild(k);
+        btn.appendChild(document.createTextNode(w.word));
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'row-actions';
+    const check = document.createElement('button');
+    check.type = 'button';
+    check.className = 'btn btn-primary btn-small';
+    check.dataset.q = String(qi);
+    check.dataset.action = 'check';
+    check.innerHTML = '<i class="fa-regular fa-circle-check"></i> 检查答案';
+    actions.appendChild(check);
+    card.appendChild(actions);
+
+    const result = document.createElement('div');
+    result.className = 'result-line';
+    card.appendChild(result);
+    box.appendChild(card);
+  });
+}
+
+function checkQuestion(qi) {
+  const q = questions[qi];
+  if (!q) return;
+  const card = el('questions').querySelector('[data-q="' + qi + '"]');
+  if (!card || card.classList.contains('is-checked')) return;
+
+  let selected = -1;
+  if (q.mode === 'odd') {
+    const chips = card.querySelectorAll('.word-chip');
+    chips.forEach(function (c, i) { if (c.dataset.selected === '1') selected = i; });
+    if (selected < 0) { showToast('请先选择一个答案', true); return; }
+    chips.forEach(function (c, i) {
+      if (i === q.answerIndex) c.classList.add('is-right');
+      else if (i === selected) c.classList.add('is-wrong');
+    });
+  } else {
+    const btns = card.querySelectorAll('.opt');
+    btns.forEach(function (b, i) { if (b.classList.contains('is-selected')) selected = i; });
+    if (selected < 0) { showToast('请先选择一个答案', true); return; }
+    btns.forEach(function (b, i) {
+      b.disabled = true;
+      if (i === q.answerIndex) b.classList.add('is-correct');
+      else if (i === selected) b.classList.add('is-incorrect');
+    });
+    btns[q.answerIndex].classList.add('is-correct');
+  }
+
+  const correct = selected === q.answerIndex;
+  card.classList.add('is-checked');
+  const result = card.querySelector('.result-line');
+  result.className = 'result-line ' + (correct ? 'good' : 'bad');
+  if (q.mode === 'odd') {
+    result.textContent = (correct ? '回答正确！' : '再看一下：') +
+      '划线读 /' + q.differentPhoneme + '/ 的是 ' + q.options[q.answerIndex].word +
+      '，另外两个都读 /' + q.majorityPhoneme + '/。';
+  } else {
+    result.textContent = (correct ? '回答正确！' : '再看一下：') +
+      q.promptWord.word + ' 与 ' + q.options[q.answerIndex].word +
+      ' 的划线部分都读 /' + q.targetPhoneme + '/。';
+  }
+
+  recordAttempt(q, correct).then(function (saved) {
+    if (!saved && cloudReady) showToast('答案已显示，但学习记录保存失败，请检查网络。', true);
+  });
+
+  checkedCount++;
+  el('round-progress').textContent = checkedCount + ' / ' + questions.length;
+  if (checkedCount === questions.length) {
+    showToast('本轮完成！统计已更新，可到「发音统计」查看。');
+    setTimeout(function () { loadAttempts().then(renderStats); }, 600);
+  }
+}
+
+/* ---------- 统计与词库 ---------- */
+
+function rateText(total, correct) {
+  if (!total) return { text: '—', cls: 'zero', pct: 0 };
+  const pct = Math.round(correct / total * 100);
+  return { text: pct + '%', cls: '', pct: pct };
+}
+
+function renderStats() {
+  const allAttempts = cloudReady ? attempts : localAttempts;
+  let totalCorrect = 0;
+  allAttempts.forEach(function (a) { if (a.is_correct) totalCorrect++; });
+  el('sum-total').textContent = String(allAttempts.length);
+  el('sum-all').textContent = rateText(allAttempts.length, totalCorrect).text;
+
+  const errByP = {};
+  allAttempts.forEach(function (a) {
+    if (!a.is_correct) errByP[a.phoneme] = (errByP[a.phoneme] || 0) + 1;
+  });
+  const weak = Object.keys(errByP).sort(function (a, b) { return errByP[b] - errByP[a]; })[0];
+  el('sum-weak').textContent = weak ? '/' + weak + '/' : '暂无';
+
+  const body = el('stats-body');
+  body.innerHTML = '';
+  PHONEMES.forEach(function (p) {
+    const rows = allAttempts.filter(function (a) { return a.phoneme === p.id; });
+    const total = rows.length;
+    const correct = rows.filter(function (a) { return a.is_correct; }).length;
+    const allRate = rateText(total, correct);
+    const latestSession = total ? rows[0].session_id : '';
+    const recentRows = latestSession ? rows.filter(function (a) { return a.session_id === latestSession; }) : [];
+    const recentCorrect = recentRows.filter(function (a) { return a.is_correct; }).length;
+    const recentRate = rateText(recentRows.length, recentCorrect);
+
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td');
+    td1.className = 'phoneme-cell';
+    td1.textContent = p.label;
+    const small = document.createElement('small');
+    small.textContent = p.name;
+    td1.appendChild(small);
+
+    const td2 = document.createElement('td');
+    td2.innerHTML = '<span class="rate ' + allRate.cls + '">' + allRate.text + '</span>' +
+      '<div class="bar"><i style="width:' + allRate.pct + '%"></i></div>';
+
+    const td3 = document.createElement('td');
+    td3.innerHTML = '<span class="rate ' + recentRate.cls + '">' + recentRate.text + '</span>' +
+      '<div class="bar recent"><i style="width:' + recentRate.pct + '%"></i></div>';
+
+    const td4 = document.createElement('td');
+    td4.className = 'err-count';
+    td4.textContent = String(errByP[p.id] || 0);
+
+    const td5 = document.createElement('td');
+    const actions = document.createElement('div');
+    actions.className = 'row-actions';
+    const b1 = document.createElement('button');
+    b1.type = 'button';
+    b1.className = 'btn btn-small';
+    b1.textContent = '专项练习';
+    b1.dataset.action = 'special';
+    b1.dataset.phoneme = p.id;
+    const b2 = document.createElement('button');
+    b2.type = 'button';
+    b2.className = 'btn btn-small btn-ai';
+    b2.textContent = '专项 AI 练习';
+    b2.dataset.action = 'ai';
+    b2.dataset.phoneme = p.id;
+    actions.append(b1, b2);
+    td5.appendChild(actions);
+
+    tr.append(td1, td2, td3, td4, td5);
+    body.appendChild(tr);
+  });
+}
+
+function renderWordBank() {
+  const box = el('wordbank-list');
+  box.innerHTML = '';
+  el('word-count').textContent = words.length + ' 词';
+  PHONEMES.forEach(function (p) {
+    const group = words.filter(function (w) { return w.phoneme === p.id; });
+    if (!group.length) return;
+    const div = document.createElement('div');
+    div.className = 'wb-group';
+    const title = document.createElement('div');
+    title.className = 'wb-title';
+    const b = document.createElement('b');
+    b.textContent = p.label;
+    const span = document.createElement('span');
+    span.textContent = p.name + ' · ' + group.length + ' 词';
+    title.append(b, span);
+    const list = document.createElement('div');
+    list.className = 'wb-words';
+    group.forEach(function (w, i) {
+      const em = document.createElement('em');
+      em.textContent = w.word;
+      list.appendChild(em);
+      if (i < group.length - 1) list.appendChild(document.createTextNode(' · '));
+    });
+    div.append(title, list);
+    box.appendChild(div);
+  });
+}
+
+/* ---------- 专项练习 ---------- */
+
+async function startAISpecial(phoneme, button) {
+  if (!cloudReady) {
+    showNotice('AI 练习需要先连接云服务，请刷新页面重试。', false);
+    return;
+  }
+  const label = PHONEME_MAP[phoneme] ? PHONEME_MAP[phoneme].label : '/' + phoneme + '/';
+  button.disabled = true;
+  button.textContent = '生成中…';
+  showNotice('正在调用 AI 生成 ' + label + ' 的练习单词，并写入词库，请稍候…', false);
+
+  try {
+    const existing = words.filter(function (w) { return w.phoneme === phoneme; }).map(function (w) { return w.word; });
+    const res = await cloudApp.callFunction({
+      name: 'phonicsAI',
+      data: { phoneme: phoneme, count: 12, existing: existing }
+    });
+    const result = (res && res.result) || {};
+    if (result.ok === false || !Array.isArray(result.words)) {
+      throw new Error(result.error || 'AI 返回结果格式不正确');
+    }
+
+    const seen = new Set(words.map(wordKey));
+    const fresh = [];
+    result.words.forEach(function (raw) {
+      const w = normWord(raw);
+      if (w.phoneme !== phoneme || !/^[a-zA-Z]+$/.test(w.word) || !w.word.toLowerCase().includes(w.segment.toLowerCase())) return;
+      w.word = w.word.toLowerCase();
+      w.segment = w.word.slice(w.start_pos, w.end_pos);
+      w.source = 'ai';
+      const key = wordKey(w);
+      if (seen.has(key)) return;
+      seen.add(key);
+      fresh.push(w);
+    });
+    if (!fresh.length) {
+      showToast('AI 生成的单词都已在词库中，已切换为普通专项练习。');
+      startPractice('mixed', phoneme);
+      return;
+    }
+
+    const rows = fresh.map(function (w) {
+      return {
+        word: w.word, segment: w.segment, start_pos: w.start_pos, end_pos: w.end_pos,
+        phoneme: w.phoneme, pattern: w.pattern || 'ai', meaning: w.meaning || '', source: 'ai'
+      };
+    });
+    const upsert = await db.from('phonics_words').upsert(rows, { onConflict: 'word,segment,phoneme' });
+    if (upsert.error) throw new Error('词库写入失败：' + upsert.error.message);
+    words = words.concat(fresh);
+    renderWordBank();
+
+    const existingTarget = words.filter(function (w) { return w.phoneme === phoneme && w.source !== 'ai'; });
+    const forced = fresh.length >= 3 ? fresh : fresh.concat(existingTarget.slice(0, 4));
+    hideNotice();
+    showToast('已为 ' + label + ' 新增 ' + fresh.length + ' 个单词，开始 AI 专项练习。');
+    startPractice('mixed', phoneme, forced);
+  } catch (err) {
+    showNotice('AI 练习暂时不可用：' + (err && err.message ? err.message : '未知错误') + '。已为你切换为普通专项练习。', false);
+    startPractice('mixed', phoneme);
+  } finally {
+    button.disabled = false;
+    button.textContent = '专项 AI 练习';
+  }
+}
+
+/* ---------- 交互绑定 ---------- */
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('is-active'); v.hidden = true; });
+  const view = el('view-' + name);
+  view.hidden = false;
+  view.classList.add('is-active');
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.classList.toggle('is-active', t.dataset.view === name);
+  });
+  if (name === 'stats') renderStats();
+}
+
+function bindEvents() {
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { switchView(tab.dataset.view); });
+  });
+
+  document.querySelectorAll('.seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentMode = btn.dataset.mode;
+      document.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+    });
+  });
+
+  el('start-btn').addEventListener('click', function () {
+    startPractice(currentMode, el('phoneme-select').value);
+  });
+
+  el('questions').addEventListener('click', function (ev) {
+    const opt = ev.target.closest('.opt');
+    if (opt) {
+      const qi = Number(opt.dataset.q);
+      const card = el('questions').querySelector('[data-q="' + qi + '"]');
+      card.querySelectorAll('.opt').forEach(function (b) { b.classList.remove('is-selected'); });
+      opt.classList.add('is-selected');
+      return;
+    }
+    const chip = ev.target.closest('.word-chip');
+    if (chip) {
+      const card = chip.closest('.question');
+      const qi = Number(card.dataset.q);
+      card.querySelectorAll('.word-chip').forEach(function (c) { c.dataset.selected = ''; });
+      chip.dataset.selected = '1';
+      card.querySelectorAll('.word-chip').forEach(function (c) { c.classList.remove('is-picked'); });
+      chip.classList.add('is-picked');
+      return;
+    }
+    const btn = ev.target.closest('[data-action="check"]');
+    if (btn) checkQuestion(Number(btn.dataset.q));
+  });
+
+  el('stats-body').addEventListener('click', function (ev) {
+    const btn = ev.target.closest('button[data-action]');
+    if (!btn) return;
+    if (btn.dataset.action === 'special') {
+      startPractice('mixed', btn.dataset.phoneme);
+    } else {
+      startAISpecial(btn.dataset.phoneme, btn);
+    }
+  });
+}
+
+function initSelect() {
+  const sel = el('phoneme-select');
+  const all = document.createElement('option');
+  all.value = 'all';
+  all.textContent = '全部发音（混合）';
+  sel.appendChild(all);
+  PHONEMES.forEach(function (p) {
+    const o = document.createElement('option');
+    o.value = p.id;
+    o.textContent = p.label + ' · ' + p.name;
+    sel.appendChild(o);
+  });
+}
+
+async function boot() {
+  initSelect();
+  bindEvents();
+  setStatus('正在连接学习记录…', '');
+  try {
+    await initCloud();
+  } catch (err) {
+    cloudReady = false;
+    console.warn('CloudBase 初始化失败', err);
+    setStatus('云服务未连接（使用本地词库）', 'warn');
+    showNotice('云服务连接失败：' + (err && err.message ? err.message : '未知错误') + '。练习仍可进行，但成绩暂不能保存到云端。', false);
+  }
+  renderStats();
+  renderWordBank();
+  startPractice('odd', 'all');
+}
+
+boot();
+
+</script>
+</body>
+</html>
