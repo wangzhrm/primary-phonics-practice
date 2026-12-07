@@ -437,7 +437,8 @@ const PHONEMES = [
   { id: 'əʊ', label: '/əʊ/', name: 'O 长音', patterns: ['o-e', 'oa', 'ow'] },
   { id: 'ɜː', label: '/ɜː/', name: 'R 色彩长音', patterns: ['ir', 'ur', 'or(w后)', 'ear'] },
   { id: 'ɔː', label: '/ɔː/', name: 'OR 长音', patterns: ['or', 'al', 'au', 'aw'] },
-  { id: 'uː', label: '/uː/', name: 'U 长音', patterns: ['u-e', 'oo', 'ue'] },
+  { id: 'uː', label: '/uː/', name: 'U 长音', patterns: ['oo', 'ue'] },
+  { id: 'juː', label: '/juː/', name: 'U 长音(带j)', patterns: ['u-e'] },
   { id: 'f', label: '/f/', name: 'F 清辅音', patterns: ['f', 'ph'] },
   { id: 'k', label: '/k/', name: 'K 清辅音', patterns: ['c', 'k', 'ck'] },
   { id: 'æ', label: '/æ/', name: 'A 短音', patterns: ['a'] },
@@ -462,7 +463,7 @@ const PHONEMES = [
 const CONFUSABLE = {
   'eɪ': ['æ', 'eə'], 'iː': ['ɪ', 'eɪ'], 'aɪ': ['ɪ', 'eɪ'],
   'əʊ': ['aʊ', 'ʌ'], 'ɜː': ['ɔː', 'ɜː'], 'ɔː': ['ɜː', 'ɒ'],
-  'uː': ['ʊ', 'ʌ'], 'f': ['v', 's'], 'k': ['t', 'd'],
+  'uː': ['ʊ', 'ʌ', 'juː'], 'juː': ['uː', 'ɪ'], 'f': ['v', 's'], 'k': ['t', 'd'],
   'æ': ['eɪ', 'ʌ'], 'ɪ': ['iː', 'aɪ'], 'ɒ': ['ɔː', 'ʌ'],
   'ʌ': ['ɑː', 'ɒ', 'uː'], 'ɪə': ['eə', 'ɪ'], 'eə': ['ɪə', 'æ'],
   'ʊ': ['uː', 'ɒ'], 'θ': ['ð', 's'], 'ð': ['θ', 'd'],
@@ -521,9 +522,11 @@ const WORD_BANK = [
   ['August','au','ɔː','au','八月'], ['draw','aw','ɔː','aw','画'], ['saw','aw','ɔː','aw','看见(过去式)'],
   ['law','aw','ɔː','aw','法律'], ['straw','aw','ɔː','aw','吸管'], ['more','ore','ɔː','ore','更多'],
   ['door','oor','ɔː','oor','门'], ['floor','oor','ɔː','oor','地板'],
+  // /juː/ (u-e 在英式发音/小学教材中带 /j/ 音)
+  ['cute','u','juː','u-e','可爱的'], ['use','u','juː','u-e','使用'], ['tube','u','juː','u-e','管子'],
+  ['excuse','u','juː','u-e','原谅'], ['huge','u','juː','u-e','巨大的'],
   // /uː/
-  ['cute','u','uː','u-e','可爱的'], ['use','u','uː','u-e','使用'], ['tube','u','uː','u-e','管子'],
-  ['excuse','u','uː','u-e','原谅'], ['huge','u','uː','u-e','巨大的'], ['cool','oo','uː','oo','凉爽的'],
+  ['cool','oo','uː','oo','凉爽的'],
   ['food','oo','uː','oo','食物'], ['tool','oo','uː','oo','工具'], ['zoo','oo','uː','oo','动物园'],
   ['too','oo','uː','oo','也'], ['moon','oo','uː','oo','月亮'], ['spoon','oo','uː','oo','勺子'],
   ['school','oo','uː','oo','学校'], ['soon','oo','uː','oo','不久'], ['blue','ue','uː','ue','蓝色'],
