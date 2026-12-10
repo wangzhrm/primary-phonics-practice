@@ -610,8 +610,8 @@ const WORD_BANK = [
   ['love','v','v','v','爱'], ['have','v','v','v','有'], ['river','v','v','v','河'],
   ['seven','v','v','v','七'], ['every','v','v','v','每个'],
   ['see','s','s','s','看见'], ['sun','s','s','s','太阳'], ['bus','s','s','s','公交车'],
-  ['class','s','s','s','班级'], ['face','s','s','s','脸'], ['rice','s','s','s','米饭'],
-  ['city','s','s','s','城市'], ['six','s','s','s','六'], ['dress','s','s','s','裙子'],
+  ['class','ss','s','ss','班级'], ['face','c','s','c','脸'], ['rice','c','s','c','米饭'],
+  ['city','c','s','c','城市'], ['six','s','s','s','六'], ['dress','ss','s','ss','裙子'],
   ['ten','t','t','t','十'], ['two','t','t','t','二'], ['table','t','t','t','桌子'],
   ['better','t','t','t','更好的'], ['water','t','t','t','水'], ['tiger','t','t','t','老虎'],
   ['ticket','t','t','t','票'], ['dog','d','d','d','狗'], ['red','d','d','d','红色'],
@@ -620,12 +620,16 @@ const WORD_BANK = [
 ];
 
 const WORDS = WORD_BANK.map(function (row) {
-  const start = row[0].indexOf(row[1]);
+  // 用不区分大小写的方式定位，确保 segment 与单词中真实切片一致，
+  // 避免「segment 写成发声音标而非真实字母」或大小写不符导致划线位置错误。
+  let start = row[0].toLowerCase().indexOf(row[1].toLowerCase());
+  if (start < 0) start = 0;
+  const realSegment = row[0].slice(start, start + row[1].length) || row[1];
   return {
     word: row[0],
-    segment: row[1],
-    start_pos: start < 0 ? 0 : start,
-    end_pos: start < 0 ? row[1].length : start + row[1].length,
+    segment: realSegment,
+    start_pos: start,
+    end_pos: start + realSegment.length,
     phoneme: row[2],
     pattern: row[3],
     meaning: row[4]
@@ -676,13 +680,26 @@ function shuffle(arr) {
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
 function normWord(raw) {
-  const start = Number(raw.start_pos);
-  const end = Number(raw.end_pos);
+  const word = String(raw.word || '');
+  const seg = String(raw.segment || '');
+  let start = Number(raw.start_pos);
+  let end = Number(raw.end_pos);
+  start = Number.isFinite(start) ? start : 0;
+  end = Number.isFinite(end) ? end : start + seg.length;
+  // 保险校正：若记录的切片与 segment 不符（历史脏数据），以真实单词切片重新定位。
+  // 典型错误：face 的 segment 写成 's' 但单词里没有 s，start=0 导致划线落到首字母 f。
+  if (word.slice(start, end).toLowerCase() !== seg.toLowerCase()) {
+    const idx = word.toLowerCase().indexOf(seg.toLowerCase());
+    if (idx >= 0) { start = idx; end = idx + seg.length; }
+    else if (seg) { start = 0; end = seg.length; }
+  }
+  // 再用真实切片覆盖 segment，保证显示、入库、出题三者一致。
+  const realSeg = word.slice(start, end) || seg;
   return {
-    word: String(raw.word || ''),
-    segment: String(raw.segment || ''),
-    start_pos: Number.isFinite(start) ? start : 0,
-    end_pos: Number.isFinite(end) ? end : (String(raw.segment || '').length),
+    word: word,
+    segment: realSeg,
+    start_pos: start,
+    end_pos: end,
     phoneme: String(raw.phoneme || ''),
     pattern: String(raw.pattern || ''),
     meaning: String(raw.meaning || ''),
